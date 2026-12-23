@@ -8,12 +8,13 @@
   <meta property="og:title" content="ArtSeek: Deep artwork understanding via multimodal in-context reasoning and late interaction retrieval">
   <meta property="og:description" content="WACV 2027. Retrieval-augmented multimodal reasoning over artworks, with the WikiFragments knowledge base.">
   <meta property="og:image" content="static/img/figures/artseek.png">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23b5532f'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Georgia'>A</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%237E1F2E'/><text x='50' y='67' font-size='52' font-weight='700' text-anchor='middle' fill='%23F8C95B' font-family='sans-serif'>A</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="static/css/style.css?v=2">
+  <link rel="stylesheet" href="static/css/style.css?v=3">
   <style>figure picture img { background: none; }</style>
 </head>
 <body>
@@ -24,31 +25,51 @@
     <a href="#demo">Demo</a>
     <a href="#method">Method</a>
     <a href="#wikifragments">WikiFragments</a>
+    <a href="#technical">Technical Details</a>
     <a href="#results">Results</a>
-    <a href="#human">Human study</a>
+    <a href="#human">Human Study</a>
     <a href="#bibtex">BibTeX</a>
   </div>
   <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"><i class="fa-solid fa-circle-half-stroke"></i></button>
 </nav>
 
 <header class="hero" id="top">
-  <a class="venue" href="https://wacv.thecvf.com/" aria-label="WACV 2027, Orlando, Florida">
-    <img src="static/img/logos/wacv2027.svg" alt="WACV 2027 logo">
-  </a>
-  <span class="status-badge">Accepted at WACV 2027</span>
-  <h1><span class="brand">ArtSeek</span><br><span class="subtitle">Deep Artwork Understanding via Multimodal In-Context Reasoning and Late Interaction Retrieval</span></h1>
+  <div class="hero-logos">
+    <div class="inst-group">
+      <img src="static/img/logos/uniba_wine.png" alt="University of Bari Aldo Moro" class="l-uniba logo-light">
+      <img src="static/img/logos/uniba_light.png" alt="University of Bari Aldo Moro" class="l-uniba logo-dark">
+      <span class="l-sep"></span>
+      <img src="static/img/logos/dib_wine.svg" alt="DIB - Dipartimento di Informatica" class="l-dib logo-light">
+      <img src="static/img/logos/dib_light.svg" alt="DIB - Dipartimento di Informatica" class="l-dib logo-dark">
+      <span class="l-sep"></span>
+      <img src="static/img/logos/cilab_wine.svg" alt="CILab" class="l-cilab logo-light">
+      <img src="static/img/logos/cilab_light.svg" alt="CILab" class="l-cilab logo-dark">
+    </div>
+    <a class="venue-link" href="https://wacv.thecvf.com/" aria-label="WACV 2027, Orlando, Florida">
+      <img src="static/img/logos/wacv2027_logo.png" alt="WACV 2027 Orlando, Florida">
+    </a>
+  </div>
+  <span class="status-badge">Accepted at WACV 2027 · Orlando, Florida · arXiv:2507.21917</span>
+  <h1><span class="brand">ArtSeek</span><span class="subtitle">Deep Artwork Understanding via Multimodal In-Context Reasoning &amp; Late Interaction Retrieval</span></h1>
   <p class="authors">
     <span>Nicola Fanelli</span><span>Gennaro Vessio</span><span>Giovanna Castellano</span>
   </p>
-  <p class="affiliation">University of Bari Aldo Moro, Italy</p>
+  <p class="affiliation">Department of Computer Science · University of Bari Aldo Moro, Italy</p>
   <div class="buttons">
-    <a class="btn" href="https://arxiv.org/abs/2507.21917"><i class="fa-solid fa-file-pdf"></i>Paper (arXiv)</a>
+    <a class="btn btn-primary" href="https://arxiv.org/abs/2507.21917"><i class="fa-solid fa-file-pdf"></i>Paper (arXiv)</a>
+    <a class="btn btn-primary" href="static/files/ArtSeek_WACV2027_poster.pdf"><i class="fa-solid fa-chalkboard"></i>Poster (PDF)</a>
+    <a class="btn btn-primary" href="static/files/ArtSeek_WACV2027_slides.pdf"><i class="fa-solid fa-display"></i>Slides (PDF)</a>
     <a class="btn" href="https://github.com/cilabuniba/artseek"><i class="fa-brands fa-github"></i>Code</a>
     <a class="btn" href="https://huggingface.co/datasets/cilabuniba/wikifragments-visual-arts-embeds"><i class="fa-solid fa-database"></i>WikiFragments</a>
     <a class="btn" href="https://huggingface.co/cilabuniba/artseek-licn"><i class="fa-solid fa-cube"></i>LICN model</a>
-    <a class="btn" href="https://huggingface.co/collections/cilabuniba/artseek-698ef12b30a4b14b61979c9a"><i class="fa-solid fa-layer-group"></i>HF collection</a>
-    <a class="btn" href="https://github.com/cilabuniba/artseek/tree/rebuttal/rebuttal_experiments"><i class="fa-solid fa-flask"></i>Experiments</a>
+    <a class="btn btn-ghost" href="https://huggingface.co/collections/cilabuniba/artseek-698ef12b30a4b14b61979c9a"><i class="fa-solid fa-layer-group"></i>HF collection</a>
+    <a class="btn btn-ghost" href="https://github.com/cilabuniba/artseek/tree/rebuttal/rebuttal_experiments"><i class="fa-solid fa-flask"></i>Reproducibility</a>
     <a class="btn btn-ghost" href="#bibtex"><i class="fa-solid fa-quote-right"></i>BibTeX</a>
+  </div>
+
+  <div class="tldr-box">
+    <div class="tldr-badge">TL;DR</div>
+    <p class="tldr-text">Show <b>ArtSeek</b> any painting. From <em>pixels alone</em>—zero metadata or Wikipedia links (missing for <b>88.3% of ArtGraph</b>)—it predicts an open-set artwork card, searches <b>8.17M Wikipedia fragments</b>, and reasons step by step with inspectable cited sources.</p>
   </div>
 
   <div class="teaser">
@@ -168,15 +189,74 @@
   <p class="lead">A <b>multimodal fragment</b> is a Wikipedia paragraph together with every image that appears above it in the page. Each fragment is rendered as one image (a grid of images and captions, then the text with its links) so that a vision-language retriever sees text and pictures jointly.</p>
   <div class="wf-grid">
     <div class="wf-stats">
-      <div class="stat"><span class="stat-num" data-count="50" data-suffix="M+">0</span><span class="stat-label">fragments from the whole English Wikipedia</span></div>
+      <div class="stat"><span class="stat-num" data-count="42" data-suffix="M+">0</span><span class="stat-label">fragments from the whole English Wikipedia</span></div>
       <div class="stat"><span class="stat-num" data-count="973406" data-sep="1">0</span><span class="stat-label">visual-arts pages, found by crawling categories from <i>Visual arts</i> (depth 5)</span></div>
       <div class="stat"><span class="stat-num" data-count="8166323" data-sep="1">0</span><span class="stat-label">fragments in the released visual-arts index</span></div>
-      <a class="btn" href="https://huggingface.co/datasets/cilabuniba/wikifragments-visual-arts-embeds"><i class="fa-solid fa-database"></i>Visual-arts subset + embeddings</a>
+      <div class="wf-lic-note"><b>Licensing:</b> Wikipedia text is licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; embedded images retain their individual Wikimedia Commons licenses.</div>
+      <a class="btn btn-primary" href="https://huggingface.co/datasets/cilabuniba/wikifragments-visual-arts-embeds"><i class="fa-solid fa-database"></i>Visual-arts subset + embeddings</a>
       <a class="btn btn-ghost" href="https://huggingface.co/datasets/cilabuniba/wikifragments"><i class="fa-solid fa-globe"></i>Full WikiFragments</a>
     </div>
     <div class="wf-examples">
       <figure class="frame"><img src="static/img/figures/wikifragments_example1.jpg" alt="A fragment with four images about the Florentine Renaissance" loading="lazy"><figcaption>A fragment with images: the paragraph on the Florentine Renaissance and the four images above it.</figcaption></figure>
       <figure class="frame"><img src="static/img/figures/wikifragments_example2.jpg" alt="A text-only fragment" loading="lazy"><figcaption>A text-only fragment. Hyperlinks are kept.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="technical">
+  <div class="sec-kicker"><span class="knum"><i class="fa-solid fa-sliders" style="font-size:.7rem;"></i></span>Technical Details &amp; Reproducibility</div>
+  <h2>Under the hood</h2>
+  <p class="lead">Everything needed to inspect, verify, or reproduce ArtSeek—exact formulations, model/indexing parameters, evaluation protocol, and open-weight artifacts.</p>
+
+  <div class="tech-grid">
+    <div class="tech-card tint-ice">
+      <h3><i class="fa-solid fa-magnifying-glass" style="color:var(--cobalt);"></i> Multimodal Late-Interaction Retrieval</h3>
+      <div class="eq-box">
+        \(q_{\text{multi}} = I^{\text{pref}} \oplus I^{\text{content}} \oplus q \oplus I^{\text{suff}}\)<br>
+        \(S(q,d) = \sum_{i} \max_{j}\, \mathbf{E}_{q,i}^{\top}\mathbf{E}_{d,j}\)
+      </div>
+      <ul class="tech-list">
+        <li><b>Encoder:</b> Frozen <code>ColQwen2</code> (128-d multi-vector patch &amp; token embeddings). Passing image + question together in one forward pass contextualizes question tokens via cross-modal attention; dropping image tokens yields \(\mathbf{E}_{q_{\text{multi}}}^{\text{filtered}}\) (+11.0 NDCG@5, 2× faster).</li>
+        <li><b>Fixed-budget token pooling:</b> Each of the 8.17M WikiFragments is hierarchically clustered offline into \(K=8\) content centroids + \(1\) special-token centroid = <b>9 binary vectors/doc</b> in RAM.</li>
+        <li><b>Two-stage search:</b> HNSW prefetch over all 8.17M pooled docs (\(N_1=100\)) followed by exact binary MaxSim reranking on full embeddings (\(\approx 768\) vec/doc, \(N_2=10\)) at &lt;7% of full multi-vector cost.</li>
+      </ul>
+    </div>
+
+    <div class="tech-card tint-apricot">
+      <h3><i class="fa-solid fa-tags" style="color:var(--ochre);"></i> LICN Architecture &amp; Training</h3>
+      <div class="eq-box">
+        \(\mathcal{L}_t = -\dfrac{1}{M N_t}\sum_{i=1}^{M}\sum_{j=1}^{N_t}\log\sigma\!\big(y_{ij}(c\,z_{ij}+b)\big)\)<br>
+        \(\mathcal{L} = \sum_{t=1}^{5}\!\left(\dfrac{\mathcal{L}_t}{2\sigma_t^2}+\log\sigma_t\right)\)
+      </div>
+      <ul class="tech-list">
+        <li><b>Dual-stream design:</b> Frozen <code>ColQwen2</code> embeddings + separate learnable image/text task tokens fed into a <b>shared 6-layer, 8-head Transformer</b> and linear projection to \(\mathbb{R}^{512}\).</li>
+        <li><b>Contrastive multitask loss:</b> Pairwise SigLIP sigmoid loss with learned homoscedastic uncertainty weights unifies multiclass (artist, genre, style) and multilabel (media, tags) tasks with no softmax.</li>
+        <li><b>Open-vocabulary speed:</b> Trained on 116,475 ArtGraph works; scores all <b>2,501 ArtGraph artists</b> + 4 other tasks in <b>0.14 s</b> and generalizes to new text labels without adding heads.</li>
+      </ul>
+    </div>
+
+    <div class="tech-card tint-mist">
+      <h3><i class="fa-solid fa-scale-balanced" style="color:var(--indigo);"></i> Evaluation Protocol &amp; Honest Limits</h3>
+      <ul class="tech-list">
+        <li><b>Agentic backbone:</b> Frozen <code>Qwen2.5-VL-32B</code> (AWQ4, vLLM, <code>max_num_seqs=4</code> on 1× A100), steered by <b>one annotated conversation</b> (1 visual-only Q + 1 multi-turn retrieval Q; 11.8 s median latency vs 18.0 s prose policy).</li>
+        <li><b>Automatic judging:</b> Independent <code>phi-4</code> judge (different model family) scoring 0–2 across 5 QA benchmarks (4,754 items); 95% CIs via <b>10,000 painting-cluster bootstraps</b>.</li>
+        <li><b>Human study rigor:</b> 3 blind raters (2 lay, 1 art historian from Galleria Nazionale della Puglia, Bitonto) on 14 style-normalized works; judge–human Spearman \(\rho = 0.761\) &gt; human–human \(\rho = 0.651\).</li>
+        <li><b>Known failure modes:</b> Retrieving a related painting by the same artist can overturn a correct answer (e.g., Bellotto's <i>Dresden</i> vs Moscow). Oracle re-querying cuts ArtPedia empty evidence from <b>51.4% → 10.0%</b>.</li>
+      </ul>
+    </div>
+
+    <div class="tech-card tint-sage">
+      <h3><i class="fa-solid fa-box-open" style="color:var(--teal);"></i> Open Artifacts &amp; Acknowledgments</h3>
+      <ul class="tech-list">
+        <li><b>Code &amp; scripts:</b> Full inference pipeline, LICN training, WikiFragments builder, and all <code>rebuttal_experiments</code> evaluation/bootstrap scripts are public on GitHub.</li>
+        <li><b>Weights &amp; data:</b> LICN checkpoints, 42M+ English WikiFragments, and the 8.17M Visual Arts subset with precomputed embeddings are hosted on Hugging Face.</li>
+        <li><b>Compute &amp; funding:</b> Experiments ran on the LEONARDO supercomputer (EuroHPC / CINECA via ISCRA). Nicola Fanelli's Ph.D. is funded under Italian NRRP D.M. 118/23 (CUP H91I23000690007).</li>
+      </ul>
+      <div class="tech-links">
+        <a class="btn btn-primary" href="static/files/ArtSeek_WACV2027_poster.pdf"><i class="fa-solid fa-chalkboard"></i>WACV Poster PDF</a>
+        <a class="btn btn-primary" href="static/files/ArtSeek_WACV2027_slides.pdf"><i class="fa-solid fa-display"></i>WACV Slides PDF</a>
+        <a class="btn btn-ghost" href="https://github.com/cilabuniba/artseek/tree/rebuttal/rebuttal_experiments"><i class="fa-solid fa-flask"></i>Eval Scripts</a>
+      </div>
     </div>
   </div>
 </section>
@@ -317,10 +397,25 @@
 </main>
 
 <footer class="footer">
-  <p>Paintings shown in the demo are in the public domain (ArtPedia, Wikimedia Commons). Retrieved images come from Wikimedia Commons and are in the public domain, except the <i>Kefermarkt altarpiece</i> photograph (<a href="https://commons.wikimedia.org/wiki/File:Kefermarkt_Kirche_Fl%C3%BCgelaltar_Schrein_01.jpg">source</a>), licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. WikiFragments text is from Wikipedia, CC BY-SA 4.0. The WACV logo belongs to the IEEE/CVF Winter Conference on Applications of Computer Vision.</p>
-  <p>© ArtSeek authors · <a href="https://github.com/cilabuniba/artseek">GitHub</a></p>
+  <p>Paintings shown in the demo are in the public domain (ArtPedia, Wikimedia Commons). Retrieved images come from Wikimedia Commons and retain their individual licenses (public domain except the <i>Kefermarkt altarpiece</i> photograph, <a href="https://commons.wikimedia.org/wiki/File:Kefermarkt_Kirche_Fl%C3%BCgelaltar_Schrein_01.jpg">source</a>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). WikiFragments text is from Wikipedia, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The WACV logo belongs to the IEEE/CVF Winter Conference on Applications of Computer Vision.</p>
+  <p>© ArtSeek authors · <a href="mailto:nicola.fanelli@uniba.it">nicola.fanelli@uniba.it</a> · <a href="https://github.com/cilabuniba/artseek">GitHub</a> · <a href="https://huggingface.co/cilabuniba">Hugging Face</a></p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    if (window.renderMathInElement) {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: "\\[", right: "\\]", display: true },
+          { left: "\\(", right: "\\)", display: false }
+        ],
+        throwOnError: false
+      });
+    }
+  });
+</script>
 <script src="static/js/data.js?v=2"></script>
 <script src="static/js/main.js?v=2"></script>
 </body>
