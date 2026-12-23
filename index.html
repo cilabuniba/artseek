@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="static/css/style.css?v=3">
+  <link rel="stylesheet" href="static/css/style.css?v=4">
   <style>figure picture img { background: none; }</style>
 </head>
 <body>
@@ -22,6 +22,7 @@
 <nav class="nav">
   <a class="nav-brand" href="#top">ArtSeek</a>
   <div class="nav-links">
+    <a href="#video">Talk</a>
     <a href="#demo">Demo</a>
     <a href="#method">Method</a>
     <a href="#wikifragments">WikiFragments</a>
@@ -57,6 +58,7 @@
   <p class="affiliation">Department of Computer Science · University of Bari Aldo Moro, Italy</p>
   <div class="buttons">
     <a class="btn btn-primary" href="https://arxiv.org/abs/2507.21917"><i class="fa-solid fa-file-pdf"></i>Paper (arXiv)</a>
+    <a class="btn btn-primary" href="https://www.youtube.com/watch?v=-gdrA6vfF7M"><i class="fa-brands fa-youtube"></i>Video (4-min)</a>
     <a class="btn btn-primary" href="static/files/ArtSeek_WACV2027_poster.pdf"><i class="fa-solid fa-chalkboard"></i>Poster (PDF)</a>
     <a class="btn btn-primary" href="static/files/ArtSeek_WACV2027_slides.pdf"><i class="fa-solid fa-display"></i>Slides (PDF)</a>
     <a class="btn" href="https://github.com/cilabuniba/artseek"><i class="fa-brands fa-github"></i>Code</a>
@@ -99,6 +101,14 @@
     <div class="stat"><span class="stat-num" data-count="7" data-prefix="&lt;" data-suffix="%">0</span><span class="stat-label">of the cost of full multi-vector retrieval</span></div>
     <div class="stat"><span class="stat-num" data-count="8.4" data-dec="1" data-prefix="+" data-suffix="%">0</span><span class="stat-label">style F1 over the previous state of the art</span></div>
     <div class="stat"><span class="stat-num" data-count="0.19" data-dec="2" data-prefix="+">0</span><span class="stat-label">mean correctness where the index covers the painting</span></div>
+  </div>
+</section>
+
+<section class="section narrow" id="video">
+  <div class="sec-kicker"><span class="knum"><i class="fa-solid fa-play" style="font-size:.68rem;"></i></span>WACV 2027 Presentation</div>
+  <h2>4-minute talk</h2>
+  <div class="video-wrap">
+    <iframe src="https://www.youtube.com/embed/-gdrA6vfF7M" title="ArtSeek — WACV 2027 Presentation" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
   </div>
 </section>
 
@@ -146,8 +156,138 @@
     <button class="tab" data-tab="m-overview">Overview</button>
   </div>
   <div class="tab-panels" data-panels="method">
+    <!-- TAB 1: RETRIEVAL (Poster-style vector SVG preserving every paper detail) -->
     <div class="tab-panel active" id="m-retrieval">
-      <figure><picture><source srcset="static/img/figures/retrieval-dark.png" media="(prefers-color-scheme: dark)" data-theme-source><img src="static/img/figures/retrieval-light.png" alt="Two-stage retrieval with ColQwen2" loading="lazy"></picture></figure>
+      <div class="diag-card">
+        <svg viewBox="0 0 1280 345" role="img" aria-label="Multimodal late-interaction retrieval with ColQwen2 and two-stage token pooling">
+          <defs>
+            <marker id="mr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+              <path d="M2 1.8 L8 5 L2 8.2" fill="none" stroke="var(--ink-2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <marker id="mr-och" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+              <path d="M2 1.8 L8 5 L2 8.2" fill="none" stroke="var(--ochre)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <clipPath id="mr-nap"><rect x="34" y="54" width="136" height="162" rx="10"/></clipPath>
+          </defs>
+
+          <!-- 1. Multimodal Query -->
+          <rect x="10" y="10" width="184" height="325" rx="14" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.6"/>
+          <text x="102" y="39" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700" fill="var(--ink)">Multimodal query</text>
+          <image href="static/img/figures/napoleon.jpg" x="34" y="54" width="136" height="162" clip-path="url(#mr-nap)" preserveAspectRatio="xMidYMid slice"/>
+          <rect x="34" y="54" width="136" height="162" rx="10" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <rect x="20" y="238" width="164" height="74" rx="37" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.8"/>
+          <text x="102" y="270" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">“Who is the man</text>
+          <text x="102" y="292" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">on the horse?”</text>
+
+          <!-- 2. ColQwen2 (frozen) -->
+          <rect x="224" y="10" width="388" height="325" rx="14" fill="var(--cobalt-soft)" stroke="color-mix(in srgb, var(--cobalt) 30%, transparent)" stroke-width="1.8"/>
+          <text x="418" y="42" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700" fill="var(--cobalt)">ColQwen2 <tspan font-size="15" font-weight="600" fill="var(--ink-2)">(frozen)</tspan></text>
+
+          <!-- Arrows into ColQwen2 -->
+          <path d="M174 135 H254" fill="none" stroke="var(--ink-2)" stroke-width="2" marker-end="url(#mr-ink)"/>
+          <path d="M186 275 H468" fill="none" stroke="var(--ink-2)" stroke-width="2" marker-end="url(#mr-ink)"/>
+
+          <!-- Vision encoder trapezoid -->
+          <polygon points="262,68 386,92 386,184 262,208" fill="var(--ochre-soft)" stroke="var(--ochre)" stroke-width="2" stroke-linejoin="round"/>
+          <text x="322" y="132" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">Vision</text>
+          <text x="322" y="154" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">encoder</text>
+
+          <!-- Vision Proj -->
+          <rect x="398" y="96" width="24" height="84" rx="6" fill="var(--ochre-soft)" stroke="var(--ochre)" stroke-width="2"/>
+          <text x="410" y="204" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink-2)">Proj.</text>
+          <path d="M424 138 H468" fill="none" stroke="var(--ink-2)" stroke-width="2" marker-end="url(#mr-ink)"/>
+
+          <!-- LLM -->
+          <rect x="476" y="62" width="66" height="236" rx="10" fill="var(--accent)" stroke="var(--accent-deep)" stroke-width="2"/>
+          <text x="509" y="186" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">LLM</text>
+
+          <!-- Final Proj -->
+          <rect x="556" y="62" width="26" height="236" rx="7" fill="var(--surface)" stroke="var(--cobalt)" stroke-width="2"/>
+          <text x="569" y="320" text-anchor="middle" font-size="14" font-weight="600" fill="var(--cobalt)">Proj.</text>
+
+          <!-- 3. Output Embeddings (Image dropped vs Query kept) -->
+          <rect x="634" y="66" width="24" height="44" rx="6" fill="var(--cobalt)" opacity="0.20" stroke="var(--cobalt)" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <rect x="634" y="118" width="24" height="44" rx="6" fill="var(--cobalt)" opacity="0.20" stroke="var(--cobalt)" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <path d="M666 66 Q678 66 678 80 V106 Q678 114 686 114 Q678 114 678 122 V148 Q678 162 666 162" fill="none" stroke="var(--ink-3)" stroke-width="1.6"/>
+          <text x="694" y="108" font-size="14.5" font-weight="600" fill="var(--ink-3)">Image</text>
+          <text x="694" y="128" font-size="14.5" fill="var(--ink-3)">embeddings</text>
+          <text x="694" y="148" font-size="13" font-weight="700" fill="var(--bad)">(dropped)</text>
+
+          <rect x="634" y="190" width="24" height="44" rx="6" fill="var(--teal)" stroke="var(--teal)" stroke-width="1.8"/>
+          <rect x="634" y="242" width="24" height="44" rx="6" fill="var(--teal)" stroke="var(--teal)" stroke-width="1.8"/>
+          <path d="M666 190 Q678 190 678 204 V230 Q678 238 686 238 Q678 238 678 246 V272 Q678 286 666 286" fill="none" stroke="var(--teal)" stroke-width="1.8"/>
+          <text x="692" y="195" font-size="13.5" font-weight="700" fill="var(--teal)">Query</text>
+          <text x="692" y="211" font-size="13.5" font-weight="600" fill="var(--teal)">embeddings</text>
+          <foreignObject x="688" y="216" width="110" height="36">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="diag-math" style="font-size:15px;">\(\mathbf{E}_{q_{\text{multi}}}^{\text{filtered}}\)</div>
+          </foreignObject>
+          <path d="M694 256 H800" fill="none" stroke="var(--ochre)" stroke-width="2.4" marker-end="url(#mr-och)"/>
+          <text x="748" y="278" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ochre)">prefetching</text>
+
+          <!-- 4. Pooled Knowledge Base -->
+          <rect x="810" y="10" width="246" height="325" rx="14" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2" stroke-dasharray="7 5"/>
+          <text x="933" y="40" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="18.5" font-weight="700" fill="var(--teal)">Pooled knowledge base</text>
+          <text x="933" y="60" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink-2)">9 binary centroids / doc (RAM)</text>
+
+          <!-- d1..dN mini cards -->
+          <g transform="translate(828, 76)">
+            <rect x="0" y="0" width="96" height="58" rx="8" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
+            <foreignObject x="0" y="1" width="96" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="diag-math" style="font-size:14px;">\(d_1\)</div></foreignObject>
+            <rect x="18" y="28" width="22" height="20" rx="4" fill="var(--cobalt)" opacity="0.55"/><rect x="54" y="28" width="22" height="20" rx="4" fill="var(--cobalt)" opacity="0.55"/>
+
+            <rect x="114" y="0" width="96" height="58" rx="8" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
+            <foreignObject x="114" y="1" width="96" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="diag-math" style="font-size:14px;">\(d_2\)</div></foreignObject>
+            <rect x="132" y="28" width="22" height="20" rx="4" fill="var(--cobalt)" opacity="0.55"/><rect x="168" y="28" width="22" height="20" rx="4" fill="var(--cobalt)" opacity="0.55"/>
+
+            <rect x="0" y="74" width="96" height="58" rx="8" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
+            <foreignObject x="0" y="75" width="96" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="diag-math" style="font-size:14px;">\(d_3\)</div></foreignObject>
+            <rect x="18" y="102" width="22" height="20" rx="4" fill="var(--cobalt)" opacity="0.55"/><rect x="54" y="102" width="22" height="20" rx="4" fill="var(--cobalt)" opacity="0.55"/>
+
+            <rect x="114" y="74" width="96" height="58" rx="8" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
+            <foreignObject x="114" y="75" width="96" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="diag-math" style="font-size:14px;">\(d_4\)</div></foreignObject>
+            <rect x="132" y="102" width="22" height="20" rx="4" fill="var(--cobalt)" opacity="0.55"/><rect x="168" y="102" width="22" height="20" rx="4" fill="var(--cobalt)" opacity="0.55"/>
+
+            <text x="48" y="164" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink-3)">⋮</text>
+            <text x="162" y="164" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink-3)">⋮</text>
+
+            <rect x="0" y="182" width="96" height="58" rx="8" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
+            <foreignObject x="0" y="183" width="96" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="diag-math" style="font-size:13px;">\(d_{N-1}\)</div></foreignObject>
+            <rect x="18" y="210" width="22" height="20" rx="4" fill="var(--cobalt)" opacity="0.55"/><rect x="54" y="210" width="22" height="20" rx="4" fill="var(--cobalt)" opacity="0.55"/>
+
+            <rect x="114" y="182" width="96" height="58" rx="8" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
+            <foreignObject x="114" y="183" width="96" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="diag-math" style="font-size:14px;">\(d_N\)</div></foreignObject>
+            <rect x="132" y="210" width="22" height="20" rx="4" fill="var(--cobalt)" opacity="0.55"/><rect x="168" y="210" width="22" height="20" rx="4" fill="var(--cobalt)" opacity="0.55"/>
+          </g>
+
+          <!-- Brace into Full Rerank -->
+          <path d="M1088 18 Q1074 18 1074 34 V156 Q1074 172 1062 172 Q1074 172 1074 188 V310 Q1074 326 1088 326" fill="none" stroke="var(--ink-2)" stroke-width="1.8"/>
+
+          <!-- 5. Reranking with Full Representations -->
+          <g transform="translate(1100, 14)">
+            <rect x="0" y="0" width="110" height="84" rx="10" fill="var(--surface)" stroke="var(--cobalt)" stroke-width="1.8"/>
+            <foreignObject x="0" y="2" width="110" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="diag-math cobalt" style="font-size:14.5px;">\(d_i\)</div></foreignObject>
+            <rect x="18" y="28" width="24" height="20" rx="4" fill="var(--cobalt)" opacity="0.72"/><rect x="66" y="28" width="24" height="20" rx="4" fill="var(--cobalt)" opacity="0.72"/>
+            <rect x="18" y="54" width="24" height="20" rx="4" fill="var(--cobalt)" opacity="0.72"/><rect x="66" y="54" width="24" height="20" rx="4" fill="var(--cobalt)" opacity="0.72"/>
+
+            <rect x="0" y="102" width="110" height="84" rx="10" fill="var(--surface)" stroke="var(--cobalt)" stroke-width="1.8"/>
+            <foreignObject x="0" y="104" width="110" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="diag-math cobalt" style="font-size:14.5px;">\(d_j\)</div></foreignObject>
+            <rect x="18" y="130" width="24" height="20" rx="4" fill="var(--cobalt)" opacity="0.72"/><rect x="66" y="130" width="24" height="20" rx="4" fill="var(--cobalt)" opacity="0.72"/>
+            <rect x="18" y="156" width="24" height="20" rx="4" fill="var(--cobalt)" opacity="0.72"/><rect x="66" y="156" width="24" height="20" rx="4" fill="var(--cobalt)" opacity="0.72"/>
+
+            <text x="55" y="218" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink-3)">⋮</text>
+
+            <rect x="0" y="232" width="110" height="84" rx="10" fill="var(--surface)" stroke="var(--cobalt)" stroke-width="1.8"/>
+            <foreignObject x="0" y="234" width="110" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="diag-math cobalt" style="font-size:14.5px;">\(d_k\)</div></foreignObject>
+            <rect x="18" y="260" width="24" height="20" rx="4" fill="var(--cobalt)" opacity="0.72"/><rect x="66" y="260" width="24" height="20" rx="4" fill="var(--cobalt)" opacity="0.72"/>
+            <rect x="18" y="286" width="24" height="20" rx="4" fill="var(--cobalt)" opacity="0.72"/><rect x="66" y="286" width="24" height="20" rx="4" fill="var(--cobalt)" opacity="0.72"/>
+          </g>
+
+          <!-- Vertical rerank arrows -->
+          <path d="M1230 326 V20" fill="none" stroke="var(--ochre)" stroke-width="2" marker-end="url(#mr-och)"/>
+          <path d="M1264 16 V322" fill="none" stroke="var(--ochre)" stroke-width="2" marker-end="url(#mr-och)"/>
+          <text x="1247" y="172" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ochre)" transform="rotate(-90 1247 172)">reranking with full representations</text>
+        </svg>
+      </div>
       <div class="cols">
         <p><b>Late interaction.</b> ColQwen2 encodes every fragment, rendered as an image, into a sequence of token embeddings. A query matches each of its tokens to the most similar document token (MaxSim) and sums the scores, which is far more expressive than a single vector.</p>
         <p><b>Filtered multimodal queries.</b> The painting and the question are encoded together, but only the question tokens are kept: they are contextualized by the image, and dropping the image tokens halves query time and raises NDCG@5 from 33.9 to 44.9.</p>
@@ -161,25 +301,503 @@
         <div class="ret-col"><div class="ret-title">Context</div><div class="ranked" id="ranked"></div><small>10 fragments → prompt</small></div>
       </div>
     </div>
+
+    <!-- TAB 2: LICN (Poster-style vector SVG preserving every detail of paper classification diagram) -->
     <div class="tab-panel" id="m-licn">
-      <figure><picture><source srcset="static/img/figures/classification-dark.png" media="(prefers-color-scheme: dark)" data-theme-source><img src="static/img/figures/classification-light.png" alt="Late Interaction Classification Network" loading="lazy"></picture></figure>
+      <div class="diag-card">
+        <svg viewBox="0 0 1280 430" role="img" aria-label="Late Interaction Classification Network (LICN) dual-stream architecture">
+          <defs>
+            <marker id="ml-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+              <path d="M2 1.8 L8 5 L2 8.2" fill="none" stroke="var(--ink-2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <marker id="ml-och" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+              <path d="M2 1.8 L8 5 L2 8.2" fill="none" stroke="var(--ochre)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+
+          <!-- Top stream: Frozen Text Encoder -->
+          <polygon points="10,24 134,50 134,154 10,180" fill="var(--cobalt-soft)" stroke="var(--cobalt)" stroke-width="2" stroke-linejoin="round"/>
+          <text x="68" y="96" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700" fill="var(--cobalt)">Text</text>
+          <text x="68" y="118" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">encoder</text>
+          <rect x="78" y="54" width="46" height="20" rx="10" fill="var(--surface)" stroke="var(--cobalt)" stroke-width="1.2"/>
+          <text x="101" y="68" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--cobalt)">frozen</text>
+
+          <!-- Text Embeddings Eq1..EqN -->
+          <g transform="translate(148, 22)">
+            <foreignObject x="0" y="2" width="38" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="diag-math muted" style="font-size:14px;">\(E_{q_1}\)</div></foreignObject>
+            <rect x="40" y="2" width="84" height="28" rx="7" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.6"/>
+            <rect x="52" y="8" width="22" height="16" rx="4" fill="var(--teal)" opacity="0.55"/><rect x="86" y="8" width="22" height="16" rx="4" fill="var(--teal)" opacity="0.55"/>
+
+            <foreignObject x="0" y="38" width="38" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="diag-math muted" style="font-size:14px;">\(E_{q_2}\)</div></foreignObject>
+            <rect x="40" y="38" width="84" height="28" rx="7" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.6"/>
+            <rect x="52" y="44" width="22" height="16" rx="4" fill="var(--teal)" opacity="0.55"/><rect x="86" y="44" width="22" height="16" rx="4" fill="var(--teal)" opacity="0.55"/>
+
+            <foreignObject x="0" y="74" width="38" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="diag-math muted" style="font-size:14px;">\(E_{q_3}\)</div></foreignObject>
+            <rect x="40" y="74" width="84" height="28" rx="7" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.6"/>
+            <rect x="52" y="80" width="22" height="16" rx="4" fill="var(--teal)" opacity="0.55"/><rect x="86" y="80" width="22" height="16" rx="4" fill="var(--teal)" opacity="0.55"/>
+
+            <text x="82" y="126" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink-3)">⋮</text>
+
+            <foreignObject x="0" y="136" width="38" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="diag-math muted" style="font-size:14px;">\(E_{q_N}\)</div></foreignObject>
+            <rect x="40" y="136" width="84" height="28" rx="7" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.6"/>
+            <rect x="52" y="142" width="22" height="16" rx="4" fill="var(--teal)" opacity="0.55"/><rect x="86" y="142" width="22" height="16" rx="4" fill="var(--teal)" opacity="0.55"/>
+          </g>
+
+          <!-- Concat arrow (top) -->
+          <path d="M286 102 H406" fill="none" stroke="var(--ochre)" stroke-width="2" marker-end="url(#ml-och)"/>
+          <text x="346" y="72" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--ink-2)">task embeddings</text>
+          <text x="346" y="90" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--ink-2)">concatenation</text>
+
+          <!-- Text + task token sequences -->
+          <g transform="translate(416, 22)">
+            <rect x="0" y="2" width="128" height="28" rx="7" fill="var(--surface)" stroke="var(--line)" stroke-width="1.6"/>
+            <rect x="10" y="7" width="22" height="18" rx="4" fill="#C04427"/><rect x="48" y="8" width="22" height="16" rx="4" fill="var(--teal)" opacity="0.55"/><rect x="84" y="8" width="22" height="16" rx="4" fill="var(--teal)" opacity="0.55"/>
+
+            <rect x="0" y="38" width="128" height="28" rx="7" fill="var(--surface)" stroke="var(--line)" stroke-width="1.6"/>
+            <rect x="10" y="43" width="22" height="18" rx="4" fill="#1D5699"/><rect x="48" y="44" width="22" height="16" rx="4" fill="var(--teal)" opacity="0.55"/><rect x="84" y="44" width="22" height="16" rx="4" fill="var(--teal)" opacity="0.55"/>
+
+            <rect x="0" y="74" width="128" height="28" rx="7" fill="var(--surface)" stroke="var(--line)" stroke-width="1.6"/>
+            <rect x="10" y="79" width="22" height="18" rx="4" fill="#D49A2A"/><rect x="48" y="80" width="22" height="16" rx="4" fill="var(--teal)" opacity="0.55"/><rect x="84" y="80" width="22" height="16" rx="4" fill="var(--teal)" opacity="0.55"/>
+
+            <text x="64" y="126" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink-3)">⋮</text>
+
+            <rect x="0" y="136" width="128" height="28" rx="7" fill="var(--surface)" stroke="var(--line)" stroke-width="1.6"/>
+            <rect x="10" y="141" width="22" height="18" rx="4" fill="#C04427"/><rect x="48" y="142" width="22" height="16" rx="4" fill="var(--teal)" opacity="0.55"/><rect x="84" y="142" width="22" height="16" rx="4" fill="var(--teal)" opacity="0.55"/>
+          </g>
+
+          <!-- Top Shared Transformer Encoder -->
+          <rect x="572" y="24" width="136" height="164" rx="14" fill="var(--accent)"/>
+          <text x="640" y="96" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="18.5" font-weight="700" fill="#FFFFFF">Transformer</text>
+          <text x="640" y="120" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="18.5" font-weight="700" fill="#FFFFFF">encoder</text>
+          <rect x="604" y="136" width="72" height="22" rx="11" fill="rgba(248,201,91,0.2)" stroke="#F8C95B" stroke-width="1.2"/>
+          <text x="640" y="151" text-anchor="middle" font-size="11.5" font-weight="700" fill="#F8C95B">trained</text>
+
+          <!-- Shared weights link -->
+          <path d="M640 194 V214 Q640 222 652 222 H772 Q784 222 784 230 V248" fill="none" stroke="var(--ink-2)" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ml-ink)"/>
+          <rect x="656" y="210" width="108" height="22" rx="11" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2"/>
+          <text x="710" y="225" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-2)">shared weights</text>
+
+          <!-- Bottom stream: Frozen Image Encoder -->
+          <polygon points="10,248 134,274 134,378 10,404" fill="var(--cobalt-soft)" stroke="var(--cobalt)" stroke-width="2" stroke-linejoin="round"/>
+          <text x="68" y="320" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700" fill="var(--cobalt)">Image</text>
+          <text x="68" y="342" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">encoder</text>
+          <rect x="78" y="278" width="46" height="20" rx="10" fill="var(--surface)" stroke="var(--cobalt)" stroke-width="1.2"/>
+          <text x="101" y="292" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--cobalt)">frozen</text>
+
+          <!-- Image Embeddings EI1..EIM -->
+          <g transform="translate(148, 248)">
+            <foreignObject x="0" y="2" width="38" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="diag-math muted" style="font-size:14px;">\(E_{I_1}\)</div></foreignObject>
+            <rect x="40" y="2" width="118" height="28" rx="7" fill="var(--surface)" stroke="var(--cobalt)" stroke-width="1.6"/>
+            <rect x="52" y="8" width="22" height="16" rx="4" fill="var(--cobalt)" opacity="0.45"/><rect x="86" y="8" width="22" height="16" rx="4" fill="var(--cobalt)" opacity="0.45"/><rect x="120" y="8" width="22" height="16" rx="4" fill="var(--cobalt)" opacity="0.45"/>
+
+            <foreignObject x="0" y="38" width="38" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="diag-math muted" style="font-size:14px;">\(E_{I_2}\)</div></foreignObject>
+            <rect x="40" y="38" width="118" height="28" rx="7" fill="var(--surface)" stroke="var(--cobalt)" stroke-width="1.6"/>
+            <rect x="52" y="44" width="22" height="16" rx="4" fill="var(--cobalt)" opacity="0.45"/><rect x="86" y="44" width="22" height="16" rx="4" fill="var(--cobalt)" opacity="0.45"/><rect x="120" y="44" width="22" height="16" rx="4" fill="var(--cobalt)" opacity="0.45"/>
+
+            <foreignObject x="0" y="74" width="38" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="diag-math muted" style="font-size:14px;">\(E_{I_3}\)</div></foreignObject>
+            <rect x="40" y="74" width="118" height="28" rx="7" fill="var(--surface)" stroke="var(--cobalt)" stroke-width="1.6"/>
+            <rect x="52" y="80" width="22" height="16" rx="4" fill="var(--cobalt)" opacity="0.45"/><rect x="86" y="80" width="22" height="16" rx="4" fill="var(--cobalt)" opacity="0.45"/><rect x="120" y="80" width="22" height="16" rx="4" fill="var(--cobalt)" opacity="0.45"/>
+
+            <text x="98" y="126" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink-3)">⋮</text>
+
+            <foreignObject x="0" y="136" width="38" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="diag-math muted" style="font-size:14px;">\(E_{I_M}\)</div></foreignObject>
+            <rect x="40" y="136" width="118" height="28" rx="7" fill="var(--surface)" stroke="var(--cobalt)" stroke-width="1.6"/>
+            <rect x="52" y="142" width="22" height="16" rx="4" fill="var(--cobalt)" opacity="0.45"/><rect x="86" y="142" width="22" height="16" rx="4" fill="var(--cobalt)" opacity="0.45"/><rect x="120" y="142" width="22" height="16" rx="4" fill="var(--cobalt)" opacity="0.45"/>
+          </g>
+
+          <!-- Concat arrow (bottom) -->
+          <path d="M318 326 H434" fill="none" stroke="var(--ochre)" stroke-width="2" marker-end="url(#ml-och)"/>
+          <text x="376" y="296" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--ink-2)">task embeddings</text>
+          <text x="376" y="314" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--ink-2)">concatenation</text>
+
+          <!-- Image + all task tokens sequences -->
+          <g transform="translate(444, 248)">
+            <rect x="0" y="2" width="244" height="28" rx="7" fill="var(--surface)" stroke="var(--line)" stroke-width="1.6"/>
+            <rect x="10" y="7" width="22" height="18" rx="4" fill="#C04427"/><rect x="42" y="7" width="22" height="18" rx="4" fill="#1D5699"/><rect x="74" y="7" width="22" height="18" rx="4" fill="#D49A2A"/>
+            <rect x="114" y="8" width="22" height="16" rx="4" fill="var(--cobalt)" opacity="0.45"/><rect x="150" y="8" width="22" height="16" rx="4" fill="var(--cobalt)" opacity="0.45"/><rect x="186" y="8" width="22" height="16" rx="4" fill="var(--cobalt)" opacity="0.45"/>
+
+            <rect x="0" y="38" width="244" height="28" rx="7" fill="var(--surface)" stroke="var(--line)" stroke-width="1.6"/>
+            <rect x="10" y="43" width="22" height="18" rx="4" fill="#C04427"/><rect x="42" y="43" width="22" height="18" rx="4" fill="#1D5699"/><rect x="74" y="43" width="22" height="18" rx="4" fill="#D49A2A"/>
+            <rect x="114" y="44" width="22" height="16" rx="4" fill="var(--cobalt)" opacity="0.45"/><rect x="150" y="44" width="22" height="16" rx="4" fill="var(--cobalt)" opacity="0.45"/><rect x="186" y="44" width="22" height="16" rx="4" fill="var(--cobalt)" opacity="0.45"/>
+
+            <rect x="0" y="74" width="244" height="28" rx="7" fill="var(--surface)" stroke="var(--line)" stroke-width="1.6"/>
+            <rect x="10" y="79" width="22" height="18" rx="4" fill="#C04427"/><rect x="42" y="79" width="22" height="18" rx="4" fill="#1D5699"/><rect x="74" y="79" width="22" height="18" rx="4" fill="#D49A2A"/>
+            <rect x="114" y="80" width="22" height="16" rx="4" fill="var(--cobalt)" opacity="0.45"/><rect x="150" y="80" width="22" height="16" rx="4" fill="var(--cobalt)" opacity="0.45"/><rect x="186" y="80" width="22" height="16" rx="4" fill="var(--cobalt)" opacity="0.45"/>
+
+            <text x="122" y="126" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink-3)">⋮</text>
+
+            <rect x="0" y="136" width="244" height="28" rx="7" fill="var(--surface)" stroke="var(--line)" stroke-width="1.6"/>
+            <rect x="10" y="141" width="22" height="18" rx="4" fill="#C04427"/><rect x="42" y="141" width="22" height="18" rx="4" fill="#1D5699"/><rect x="74" y="141" width="22" height="18" rx="4" fill="#D49A2A"/>
+            <rect x="114" y="142" width="22" height="16" rx="4" fill="var(--cobalt)" opacity="0.45"/><rect x="150" y="142" width="22" height="16" rx="4" fill="var(--cobalt)" opacity="0.45"/><rect x="186" y="142" width="22" height="16" rx="4" fill="var(--cobalt)" opacity="0.45"/>
+          </g>
+
+          <!-- Bottom Shared Transformer Encoder -->
+          <rect x="716" y="252" width="136" height="164" rx="14" fill="var(--accent)"/>
+          <text x="784" y="324" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="18.5" font-weight="700" fill="#FFFFFF">Transformer</text>
+          <text x="784" y="348" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="18.5" font-weight="700" fill="#FFFFFF">encoder</text>
+          <rect x="748" y="364" width="72" height="22" rx="11" fill="rgba(248,201,91,0.2)" stroke="#F8C95B" stroke-width="1.2"/>
+          <text x="784" y="379" text-anchor="middle" font-size="11.5" font-weight="700" fill="#F8C95B">trained</text>
+
+          <!-- Top Transformer -> Z1, Z2, Z3 text bars -->
+          <path d="M640 24 V8 H1206 V28" fill="none" stroke="var(--ink-2)" stroke-width="1.6" marker-end="url(#ml-ink)"/>
+          <path d="M844 8 V28" fill="none" stroke="var(--ink-2)" stroke-width="1.6" marker-end="url(#ml-ink)"/>
+          <path d="M1025 8 V28" fill="none" stroke="var(--ink-2)" stroke-width="1.6" marker-end="url(#ml-ink)"/>
+
+          <!-- Bottom Transformer -> Z1, Z2, Z3 image bars -->
+          <path d="M852 334 H950 V184" fill="none" stroke="var(--ink-2)" stroke-width="1.6" marker-end="url(#ml-ink)"/>
+          <path d="M852 334 H900 Q912 334 912 322 V216 Q912 204 900 204 H780 Q768 204 768 192 V184" fill="none" stroke="var(--ink-2)" stroke-width="1.6" marker-end="url(#ml-ink)"/>
+          <path d="M950 334 H1130 V184" fill="none" stroke="var(--ink-2)" stroke-width="1.6" marker-end="url(#ml-ink)"/>
+
+          <!-- Z1 (Task 1: Terracotta) -->
+          <rect x="758" y="72" width="20" height="106" rx="6" fill="#C04427"/>
+          <rect x="790" y="36" width="108" height="20" rx="6" fill="#C04427"/>
+          <rect x="790" y="72" width="108" height="106" rx="12" fill="var(--accent-soft)" stroke="#C04427" stroke-width="2"/>
+          <foreignObject x="790" y="102" width="108" height="46"><div xmlns="http://www.w3.org/1999/xhtml" class="diag-math" style="font-size:26px;">\(\mathbf{Z}_1\)</div></foreignObject>
+
+          <!-- Z2 (Task 2: Cobalt) -->
+          <rect x="940" y="72" width="20" height="106" rx="6" fill="#1D5699"/>
+          <rect x="972" y="36" width="108" height="20" rx="6" fill="#1D5699"/>
+          <rect x="972" y="72" width="108" height="106" rx="12" fill="var(--cobalt-soft)" stroke="#1D5699" stroke-width="2"/>
+          <foreignObject x="972" y="102" width="108" height="46"><div xmlns="http://www.w3.org/1999/xhtml" class="diag-math" style="font-size:26px;">\(\mathbf{Z}_2\)</div></foreignObject>
+
+          <!-- Z3 (Task 3: Ochre/Gold) -->
+          <rect x="1120" y="72" width="20" height="106" rx="6" fill="#D49A2A"/>
+          <rect x="1152" y="36" width="108" height="20" rx="6" fill="#D49A2A"/>
+          <rect x="1152" y="72" width="108" height="106" rx="12" fill="var(--ochre-soft)" stroke="#D49A2A" stroke-width="2"/>
+          <foreignObject x="1152" y="102" width="108" height="46"><div xmlns="http://www.w3.org/1999/xhtml" class="diag-math" style="font-size:26px;">\(\mathbf{Z}_3\)</div></foreignObject>
+
+          <!-- Caption pill under Z matrices -->
+          <rect x="980" y="366" width="280" height="44" rx="10" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.4"/>
+          <text x="1120" y="385" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">5 ArtGraph tasks · SigLIP loss</text>
+          <text x="1120" y="402" text-anchor="middle" font-size="12" fill="var(--ink-2)">Artist · Genre · Style · Media · Tags (0.14 s)</text>
+        </svg>
+      </div>
       <div class="cols">
         <p><b>Late Interaction Classification Network.</b> Frozen ColQwen2 embeddings of the image and of every label name are concatenated with learnable task embeddings and encoded by a shared transformer. Each task (artist, genre, style, media, tags) gets its own projection, and images and labels are matched in embedding space.</p>
         <p><b>Contrastive and open-set.</b> A SigLIP-style loss per task, combined with uncertainty weighting, trains it on the 116,475 ArtGraph artworks. Because it scores labels by similarity, it classifies over the whole label set and can take new classes without new layers.</p>
         <p><b>The artwork card.</b> Its predictions, with confidences, are given to the language model. They help build retrieval queries even when a field is wrong, and help most when the answer lies in the classifier's label space.</p>
       </div>
     </div>
+
+    <!-- TAB 3: IN-CONTEXT REASONING (Crisp poster-style HTML dialogue preserving every word of generation-light.png) -->
     <div class="tab-panel" id="m-icl">
-      <figure><picture><source srcset="static/img/figures/generation-dark.png" media="(prefers-color-scheme: dark)" data-theme-source><img src="static/img/figures/generation-light.png" alt="The one-shot in-context example" loading="lazy"></picture></figure>
+      <div class="icl-diag">
+        <div class="icl-left">
+          <div class="icl-art-card">
+            <img src="static/img/figures/coronation_napoleon.jpg" alt="The Coronation of Napoleon, Jacques-Louis David, 1807" loading="lazy">
+            <div class="t"><i>The Coronation of Napoleon</i></div>
+            <div class="s">Jacques-Louis David, 1807 · Query image</div>
+          </div>
+          <div class="icl-legend">
+            <div class="icl-legend-h">One-shot example legend</div>
+            <div class="icl-leg vis">Visual-only question</div>
+            <div class="icl-leg cpx">Complex question with iterative reasoning &amp; retrieval</div>
+            <div class="icl-leg ret">Retrieved WikiFragments</div>
+            <div class="icl-leg ans">Final grounded answer</div>
+          </div>
+        </div>
+
+        <div class="icl-right">
+          <div class="icl-turn vis">
+            <p><b>Human:</b> What is the color of the woman's mantle?</p>
+            <p class="icl-think"><b>AI:</b> <code>&lt;think&gt;</code> To answer this question, I can only use the information present in the image. <code>&lt;/think&gt;</code></p>
+            <p>The woman's mantle is red, with some golden details.</p>
+          </div>
+
+          <div class="icl-turn cpx">
+            <p><b>Human:</b> Describe the event depicted in the image in detail.</p>
+            <p class="icl-think"><b>AI:</b> <code>&lt;think&gt;</code> To provide a detailed description of the event, I need to determine whether this is a specific historical event and identify the key figures in the image. The main subjects appear to be the man holding the crown and the woman in the red mantle. <code>&lt;/think&gt;</code></p>
+            <div class="icl-call">get_relevant_documents("who is the man holding the crown?", image=true)</div>
+
+            <div class="icl-docs">
+              <div class="icl-doc">
+                <img src="static/img/figures/coronation_napoleon.jpg" alt="Document 1 - Mantle (royal garment)" loading="lazy">
+                <div>
+                  <div class="icl-doc-t">Document 1 — Mantle (royal garment)</div>
+                  <div class="icl-doc-cap">The French emperor Napoleon I crowns his empress. Both wear royal mantles.</div>
+                  <div>A royal mantle, or more simply a Mantle, is a garment normally worn by emperor, king or queen as a symbol of authority. When worn at a coronation, such mantles may be referred to as coronation mantles…</div>
+                </div>
+              </div>
+              <div class="icl-doc noimg">
+                <div>
+                  <div class="icl-doc-t">Document 2 — Napoleon I as Emperor</div>
+                  <div>The painting depicts the emperor Napoleon I at his coronation on 2 December 1804. He is standing before a blue-cushioned gilt throne, wearing a white robe embroidered with gold thread, a long red trimmed with ermine, and white…</div>
+                </div>
+              </div>
+              <div class="icl-doc">
+                <img src="static/img/figures/tiara_lalique.jpg" alt="Document 3 - Tiara" loading="lazy">
+                <div>
+                  <div class="icl-doc-t">Document 3 — Tiara</div>
+                  <div class="icl-doc-cap">Diadem designed by René Lalique in Art Nouveau style</div>
+                  <div>In the late 18th century, Neoclassicism gave rise to a revival of tiaras, but this time it was a solely female adornment. Jewelers taking inspiration from Ancient Greece and Rome created new wreaths made from precious gemstones. Napoleon and his wife Joséphine de Beauharnais are credited with popularizing tiaras…</div>
+                </div>
+              </div>
+            </div>
+
+            <p class="icl-think"><b>AI:</b> <code>&lt;think&gt;</code> Most sources confirm that the central figure in the image is Napoleon Bonaparte. The scene represents the coronation of Napoleon Bonaparte, which took place on December 2, 1804. Next, I need to determine what the woman in the red mantle is doing. <code>&lt;/think&gt;</code></p>
+            <div class="icl-call">get_relevant_documents("what is the woman in the red mantle doing?", image=true)</div>
+            <div class="icl-dots">⋮</div>
+          </div>
+
+          <div class="icl-turn ans">
+            <p class="icl-think"><b>AI:</b> <code>&lt;think&gt;</code> Most sources confirm that Napoleon's wife was Joséphine de Beauharnais. Using this information, I can now provide a comprehensive response to the user's question. <code>&lt;/think&gt;</code></p>
+            <p>This painting illustrates the <b>coronation of Napoleon Bonaparte as Emperor of the French</b>, a ceremony held on <b>December 2, 1804, at Notre-Dame Cathedral in Paris</b>. Likely painted by Jacques-Louis David, the artwork captures the moment when Napoleon crowns his wife, Joséphine de Beauharnais, as Empress. She is depicted kneeling before Napoleon as he prepares to place the crown on her head.</p>
+          </div>
+        </div>
+      </div>
       <div class="cols">
         <p><b>One worked example.</b> Instead of fine-tuning, Qwen2.5-VL-32B is shown a single conversation: a visual question it answers directly, and a complex one where it calls <code>get_relevant_documents</code> several times, each time deciding what to look up next.</p>
         <p><b>Policy that pays off.</b> Replacing the example with a prose description of the same policy lowers correctness on all five benchmarks (+0.05 to +0.19 for the example), makes answers 52% slower, and sometimes produces no answer at all.</p>
         <p><b>Any backbone.</b> Models that cannot emit tool calls still benefit when retrieval is run before their first turn: +0.22 with Gemma-3-27B and +0.28 with Mistral-Small-3.1-24B.</p>
       </div>
     </div>
+
+    <!-- TAB 4: FULL FRAMEWORK OVERVIEW (Exact poster graphical SVG!) -->
     <div class="tab-panel" id="m-overview">
-      <figure><picture><source srcset="static/img/figures/artseek-dark.png" media="(prefers-color-scheme: dark)" data-theme-source><img src="static/img/figures/artseek-light.png" alt="ArtSeek pipeline" loading="lazy" class="fig-medium"></picture></figure>
-      <p class="center muted">The full pipeline: user input, retriever over WikiFragments, attribute classifier, and the multimodal LLM that reasons over the context.</p>
+      <div class="diag-card tint-sand">
+        <svg viewBox="0 0 1380 578" role="img" aria-label="Full ArtSeek framework overview">
+          <defs>
+            <marker id="mo-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+              <path d="M2 1.8 L8 5 L2 8.2" fill="none" stroke="var(--ink-2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <marker id="mo-wine" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+              <path d="M2 1.8 L8 5 L2 8.2" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <marker id="mo-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+              <path d="M2 1.8 L8 5 L2 8.2" fill="none" stroke="var(--cobalt)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <marker id="mo-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+              <path d="M2 1.8 L8 5 L2 8.2" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <marker id="mo-och" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M2 2 L8 5 L2 8" fill="none" stroke="var(--ochre)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <marker id="mo-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M2 2 L8 5 L2 8" fill="none" stroke="#F8C95B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <clipPath id="mo-img"><rect x="10" y="12" width="198" height="278" rx="12"/></clipPath>
+            <clipPath id="mo-wf1"><rect x="278" y="454" width="154" height="96" rx="6"/></clipPath>
+            <clipPath id="mo-wf2"><rect x="266" y="446" width="146" height="92" rx="6"/></clipPath>
+            <clipPath id="mo-ev"><rect x="1130" y="464" width="76" height="84" rx="7"/></clipPath>
+          </defs>
+
+          <!-- Input Painting + Question -->
+          <image href="static/img/figures/as_lady.jpg" x="10" y="12" width="198" height="278" clip-path="url(#mo-img)" preserveAspectRatio="xMidYMid slice"/>
+          <rect x="10" y="12" width="198" height="278" rx="12" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+
+          <rect x="10" y="306" width="198" height="260" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+          <text x="24" y="340" font-size="17.5" font-weight="700" fill="var(--accent)">Input · Pixels only</text>
+          <text x="24" y="378" font-family="Space Grotesk, sans-serif" font-style="italic" font-size="22" font-weight="700" fill="var(--ink)">“What type of</text>
+          <text x="24" y="408" font-family="Space Grotesk, sans-serif" font-style="italic" font-size="22" font-weight="700" fill="var(--ink)">headdress is</text>
+          <text x="24" y="438" font-family="Space Grotesk, sans-serif" font-style="italic" font-size="22" font-weight="700" fill="var(--ink)">depicted?”</text>
+          <line x1="24" y1="466" x2="194" y2="466" stroke="var(--line)" stroke-width="1.5"/>
+          <text x="24" y="500" font-size="17.5" fill="var(--ink-3)">No title · no artist</text>
+          <text x="24" y="528" font-size="17.5" fill="var(--ink-3)">No Wikipedia link</text>
+
+          <path d="M210 88 H242" fill="none" stroke="var(--ink-2)" stroke-width="2.4" marker-end="url(#mo-ink)"/>
+
+          <!-- 1. LICN -->
+          <rect x="248" y="12" width="406" height="150" rx="14" fill="var(--ochre-soft)" stroke="var(--ochre)" stroke-width="2.2"/>
+          <text x="266" y="44" font-family="Space Grotesk, sans-serif" font-size="25" font-weight="700" fill="var(--ochre)">1. LICN</text>
+          <rect x="468" y="22" width="172" height="28" rx="14" fill="var(--surface)"/>
+          <text x="554" y="41" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ochre)">2,501 artists · 0.14 s</text>
+
+          <g transform="translate(268, 62)">
+            <rect x="0" y="0" width="16" height="16" rx="3" fill="var(--ochre)" opacity="0.88"/>
+            <rect x="20" y="0" width="16" height="16" rx="3" fill="var(--ochre)" opacity="0.58"/>
+            <rect x="40" y="0" width="16" height="16" rx="3" fill="var(--ochre)" opacity="0.72"/>
+            <rect x="0" y="20" width="16" height="16" rx="3" fill="var(--ochre)" opacity="0.45"/>
+            <rect x="20" y="20" width="16" height="16" rx="3" fill="var(--accent)" opacity="0.92"/>
+            <rect x="40" y="20" width="16" height="16" rx="3" fill="var(--ochre)" opacity="0.65"/>
+            <rect x="0" y="40" width="16" height="16" rx="3" fill="var(--ochre)" opacity="0.78"/>
+            <rect x="20" y="40" width="16" height="16" rx="3" fill="var(--ochre)" opacity="0.50"/>
+            <rect x="40" y="40" width="16" height="16" rx="3" fill="var(--ochre)" opacity="0.82"/>
+          </g>
+          <text x="296" y="144" text-anchor="middle" font-size="15.5" font-weight="600" fill="var(--ink-2)">Patches</text>
+          <path d="M330 90 H352" fill="none" stroke="var(--ochre)" stroke-width="2.2" marker-end="url(#mo-och)"/>
+
+          <g transform="translate(358, 60)">
+            <rect x="0" y="0" width="84" height="16" rx="5" fill="#7E1F2E" opacity="0.45"/>
+            <rect x="0" y="21" width="84" height="16" rx="5" fill="#7E1F2E" opacity="0.72"/>
+            <rect x="0" y="42" width="84" height="16" rx="5" fill="#7E1F2E"/>
+            <text x="42" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#F8C95B">6-L Transf.</text>
+          </g>
+          <text x="400" y="144" text-anchor="middle" font-size="15.5" font-weight="600" fill="var(--ink-2)">Shared Enc.</text>
+          <path d="M448 90 H470" fill="none" stroke="var(--ochre)" stroke-width="2.2" marker-end="url(#mo-och)"/>
+
+          <g transform="translate(476, 63)">
+            <rect x="0"   y="0" width="29" height="52" rx="7" fill="#C04427"/><text x="14.5" y="33" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">A</text>
+            <rect x="34"  y="0" width="29" height="52" rx="7" fill="#B56212"/><text x="48.5" y="33" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">G</text>
+            <rect x="68"  y="0" width="29" height="52" rx="7" fill="#126658"/><text x="82.5" y="33" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">S</text>
+            <rect x="102" y="0" width="29" height="52" rx="7" fill="#1D5699"/><text x="116.5" y="33" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">M</text>
+            <rect x="136" y="0" width="29" height="52" rx="7" fill="#7E1F2E"/><text x="150.5" y="33" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">T</text>
+          </g>
+          <text x="558" y="144" text-anchor="middle" font-size="15.5" font-weight="600" fill="var(--ink-2)">5 open-set tasks</text>
+
+          <path d="M451 164 V188" fill="none" stroke="var(--ink-2)" stroke-width="2.4" marker-end="url(#mo-ink)"/>
+
+          <!-- Artwork Card -->
+          <rect x="248" y="194" width="406" height="124" rx="14" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+          <path d="M248 208 Q248 194 262 194 H640 Q654 194 654 208 V227 H248 Z" fill="var(--accent-soft)"/>
+          <text x="266" y="217" font-size="16.5" font-weight="700" fill="var(--accent)">Artwork Card</text>
+          <text x="638" y="217" text-anchor="end" font-size="15" font-weight="600" fill="var(--ink-2)">query aid w/ confidence</text>
+
+          <circle cx="272" cy="249" r="5" fill="var(--ochre)"/>
+          <text x="284" y="255" font-size="16.5" font-weight="600" fill="var(--ink)">portrait</text>
+          <rect x="412" y="242" width="166" height="13" rx="6.5" fill="var(--surface-2)"/>
+          <rect x="412" y="242" width="164" height="13" rx="6.5" fill="var(--teal)"/>
+          <text x="638" y="255" text-anchor="end" font-size="16" font-weight="700" fill="var(--teal)">0.99</text>
+
+          <circle cx="272" cy="276" r="5" fill="var(--teal)"/>
+          <text x="284" y="282" font-size="16.5" font-weight="600" fill="var(--ink)">renaissance</text>
+          <rect x="412" y="269" width="166" height="13" rx="6.5" fill="var(--surface-2)"/>
+          <rect x="412" y="269" width="144" height="13" rx="6.5" fill="var(--teal)" opacity="0.72"/>
+          <text x="638" y="282" text-anchor="end" font-size="15" font-weight="600" fill="var(--teal)">style</text>
+
+          <circle cx="272" cy="303" r="5" fill="var(--bad)"/>
+          <text x="284" y="309" font-size="16.5" font-weight="500" fill="var(--ink-3)">jean-hey</text>
+          <rect x="412" y="296" width="166" height="13" rx="6.5" fill="var(--surface-2)"/>
+          <rect x="412" y="296" width="128" height="13" rx="6.5" fill="var(--bad)" opacity="0.52"/>
+          <text x="638" y="309" text-anchor="end" font-size="16" font-weight="600" fill="var(--bad)">0.77</text>
+
+          <!-- Connectors into Agent (crisp horizontal tip) -->
+          <path d="M656 248 H700" fill="none" stroke="var(--ink-2)" stroke-width="2.4" marker-end="url(#mo-ink)"/>
+          <path d="M210 356 H660 Q670 356 670 346 V296 Q670 286 680 286 H690" fill="none" stroke="var(--accent)" stroke-width="2.4"/>
+          <line x1="680" y1="286" x2="700" y2="286" stroke="var(--accent)" stroke-width="2.4" marker-end="url(#mo-wine)"/>
+          <text x="451" y="346" text-anchor="middle" font-size="17" font-weight="600" fill="var(--accent)">Image + question directly to agent</text>
+
+          <!-- 2. MLLM Agent -->
+          <rect x="706" y="12" width="362" height="306" rx="16" fill="#7E1F2E"/>
+          <text x="732" y="58" font-family="Space Grotesk, sans-serif" font-size="30" font-weight="700" fill="#F8C95B">2. MLLM Agent</text>
+          <text x="732" y="90" font-size="20" fill="#FFFFFF">Qwen2.5-VL-32B (frozen)</text>
+          <text x="732" y="117" font-size="17.5" font-weight="500" fill="rgba(248,201,91,0.94)">Steered by 1 worked example</text>
+
+          <rect x="826" y="144" width="122" height="44" rx="22" fill="rgba(248,201,91,0.18)" stroke="#F8C95B" stroke-width="2"/>
+          <text x="887" y="173" text-anchor="middle" font-size="20" font-weight="700" fill="#F8C95B">Think</text>
+          <rect x="922" y="244" width="124" height="44" rx="22" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.55)" stroke-width="1.8"/>
+          <text x="984" y="273" text-anchor="middle" font-size="19.5" font-weight="600" fill="#FFFFFF">Retrieve</text>
+          <rect x="728" y="244" width="116" height="44" rx="22" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.55)" stroke-width="1.8"/>
+          <text x="786" y="273" text-anchor="middle" font-size="19.5" font-weight="600" fill="#FFFFFF">Read</text>
+
+          <path d="M952 170 Q992 182 988 236" fill="none" stroke="#F8C95B" stroke-width="2.2" marker-end="url(#mo-gold)"/>
+          <path d="M916 266 H852" fill="none" stroke="#F8C95B" stroke-width="2.2" marker-end="url(#mo-gold)"/>
+          <path d="M784 238 Q782 182 818 170" fill="none" stroke="#F8C95B" stroke-width="2.2" marker-end="url(#mo-gold)"/>
+
+          <!-- Twin vertical arrows -->
+          <path d="M858 320 V390" fill="none" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#mo-wine)"/>
+          <text x="844" y="362" text-anchor="end" font-size="17" font-weight="600" fill="var(--accent)">Multimodal query</text>
+          <path d="M936 394 V324" fill="none" stroke="var(--cobalt)" stroke-width="2.5" marker-end="url(#mo-blue)"/>
+          <text x="950" y="362" text-anchor="start" font-size="17" font-weight="600" fill="var(--cobalt)">Top-10 fragments</text>
+
+          <!-- WikiFragments -->
+          <rect x="248" y="396" width="372" height="170" rx="14" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2.2"/>
+          <text x="268" y="428" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="700" fill="var(--teal)">WikiFragments</text>
+          <rect x="524" y="406" width="82" height="28" rx="14" fill="#126658"/>
+          <text x="565" y="425" text-anchor="middle" font-size="15.5" font-weight="700" fill="#FFFFFF">8.17M</text>
+
+          <g transform="translate(8, 0)">
+            <g transform="rotate(-4 340 492)">
+              <rect x="264" y="444" width="150" height="96" rx="7" fill="#FFFFFF" stroke="#126658" stroke-width="1.6" opacity="0.88"/>
+              <image href="static/img/figures/wikifragments_example2.jpg" x="266" y="446" width="146" height="92" clip-path="url(#mo-wf2)" preserveAspectRatio="xMidYMid slice" opacity="0.85"/>
+            </g>
+            <rect x="276" y="452" width="158" height="100" rx="7" fill="#FFFFFF" stroke="#126658" stroke-width="2.2"/>
+            <image href="static/img/figures/wikifragments_example1.jpg" x="278" y="454" width="154" height="96" clip-path="url(#mo-wf1)" preserveAspectRatio="xMidYMid slice"/>
+          </g>
+
+          <g transform="translate(466, 448)">
+            <ellipse cx="30" cy="11" rx="28" ry="9" fill="var(--teal)" opacity="0.22" stroke="var(--teal)" stroke-width="2"/>
+            <path d="M2 11 V33 A28 9 0 0 0 58 33 V11" fill="var(--surface)" stroke="var(--teal)" stroke-width="2"/>
+            <path d="M2 33 V55 A28 9 0 0 0 58 55 V33" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/>
+            <ellipse cx="30" cy="11" rx="28" ry="9" fill="var(--teal)" opacity="0.25" stroke="var(--teal)" stroke-width="2"/>
+            <g transform="translate(72, 12)">
+              <rect x="0"  y="0"  width="13" height="13" rx="3" fill="var(--teal)"/>
+              <rect x="17" y="0"  width="13" height="13" rx="3" fill="var(--teal)" opacity="0.32"/>
+              <rect x="34" y="0"  width="13" height="13" rx="3" fill="var(--teal)"/>
+              <rect x="0"  y="17" width="13" height="13" rx="3" fill="var(--teal)" opacity="0.32"/>
+              <rect x="17" y="17" width="13" height="13" rx="3" fill="var(--teal)"/>
+              <rect x="34" y="17" width="13" height="13" rx="3" fill="var(--teal)" opacity="0.32"/>
+              <rect x="0"  y="34" width="13" height="13" rx="3" fill="var(--teal)"/>
+              <rect x="17" y="34" width="13" height="13" rx="3" fill="var(--teal)"/>
+              <rect x="34" y="34" width="13" height="13" rx="3" fill="#F8C95B" stroke="var(--teal)" stroke-width="1.2"/>
+            </g>
+          </g>
+          <text x="532" y="532" text-anchor="middle" font-size="15.5" font-weight="600" fill="var(--teal)">Rendered pages</text>
+          <text x="532" y="553" text-anchor="middle" font-size="14.5" fill="var(--ink-2)">9 binary centroids/doc</text>
+
+          <path d="M662 466 H626" fill="none" stroke="var(--cobalt)" stroke-width="2.3" marker-end="url(#mo-blue)"/>
+          <path d="M624 504 H660" fill="none" stroke="var(--teal)" stroke-width="2.3" marker-end="url(#mo-teal)"/>
+
+          <!-- 3. ColQwen2 Retriever -->
+          <rect x="666" y="396" width="402" height="170" rx="14" fill="var(--cobalt-soft)" stroke="var(--cobalt)" stroke-width="2.2"/>
+          <text x="684" y="428" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="700" fill="var(--cobalt)">3. ColQwen2 Retriever</text>
+          <rect x="970" y="406" width="84" height="28" rx="14" fill="var(--surface)"/>
+          <text x="1012" y="425" text-anchor="middle" font-size="15" font-weight="700" fill="var(--cobalt)">MaxSim</text>
+
+          <g transform="translate(686, 452)">
+            <rect x="0" y="2" width="66" height="32" rx="7" fill="var(--surface)" stroke="var(--cobalt)" stroke-width="1.8"/>
+            <rect x="8"  y="10" width="12" height="16" rx="2.5" fill="var(--cobalt)" opacity="0.22"/>
+            <rect x="24" y="10" width="12" height="16" rx="2.5" fill="var(--cobalt)"/>
+            <rect x="40" y="10" width="18" height="16" rx="2.5" fill="var(--cobalt)"/>
+            <circle cx="33" cy="58" r="13" fill="var(--surface)" stroke="var(--cobalt)" stroke-width="2.2"/>
+            <line x1="42" y1="67" x2="51" y2="76" stroke="var(--cobalt)" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+          <text x="719" y="553" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink-2)">Filtered <tspan font-style="italic">q</tspan></text>
+          <path d="M758 492 H780" fill="none" stroke="var(--cobalt)" stroke-width="2.2" marker-end="url(#mo-blue)"/>
+
+          <g transform="translate(788, 452)">
+            <rect x="0"  y="0"  width="18" height="18" rx="3" fill="var(--cobalt)" opacity="0.18"/>
+            <rect x="21" y="0"  width="18" height="18" rx="3" fill="var(--cobalt)" stroke="#F8C95B" stroke-width="2"/>
+            <rect x="42" y="0"  width="18" height="18" rx="3" fill="var(--cobalt)" opacity="0.28"/>
+            <rect x="63" y="0"  width="18" height="18" rx="3" fill="var(--cobalt)" opacity="0.16"/>
+            <rect x="0"  y="21" width="18" height="18" rx="3" fill="var(--cobalt)" opacity="0.22"/>
+            <rect x="21" y="21" width="18" height="18" rx="3" fill="var(--cobalt)" opacity="0.32"/>
+            <rect x="42" y="21" width="18" height="18" rx="3" fill="var(--cobalt)" opacity="0.18"/>
+            <rect x="63" y="21" width="18" height="18" rx="3" fill="var(--cobalt)" stroke="#F8C95B" stroke-width="2"/>
+            <rect x="0"  y="42" width="18" height="18" rx="3" fill="var(--cobalt)" stroke="#F8C95B" stroke-width="2"/>
+            <rect x="21" y="42" width="18" height="18" rx="3" fill="var(--cobalt)" opacity="0.18"/>
+            <rect x="42" y="42" width="18" height="18" rx="3" fill="var(--cobalt)" opacity="0.26"/>
+            <rect x="63" y="42" width="18" height="18" rx="3" fill="var(--cobalt)" opacity="0.18"/>
+            <rect x="0"  y="63" width="18" height="18" rx="3" fill="var(--cobalt)" opacity="0.16"/>
+            <rect x="21" y="63" width="18" height="18" rx="3" fill="var(--cobalt)" opacity="0.22"/>
+            <rect x="42" y="63" width="18" height="18" rx="3" fill="var(--cobalt)" stroke="#F8C95B" stroke-width="2"/>
+            <rect x="63" y="63" width="18" height="18" rx="3" fill="var(--cobalt)" opacity="0.24"/>
+          </g>
+          <text x="829" y="553" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink-2)">Patch match</text>
+          <path d="M876 492 H898" fill="none" stroke="var(--cobalt)" stroke-width="2.2" marker-end="url(#mo-blue)"/>
+
+          <g transform="translate(906, 452)">
+            <polygon points="0,0 144,0 116,38 28,38" fill="var(--cobalt)" opacity="0.22" stroke="var(--cobalt)" stroke-width="1.8" stroke-linejoin="round"/>
+            <text x="72" y="25" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--cobalt)">Top 100</text>
+            <polygon points="28,44 116,44 96,81 48,81" fill="#126658" stroke="#126658" stroke-width="1.8" stroke-linejoin="round"/>
+            <text x="72" y="69" text-anchor="middle" font-size="15.5" font-weight="700" fill="#FFFFFF">Top 10</text>
+          </g>
+          <text x="978" y="553" text-anchor="middle" font-size="15" font-weight="600" fill="var(--teal)">2-stage rerank</text>
+
+          <!-- 4. Answer + Inspectable Evidence -->
+          <path d="M1070 165 H1104" fill="none" stroke="var(--ink-2)" stroke-width="2.4" marker-end="url(#mo-ink)"/>
+          <rect x="1112" y="12" width="258" height="306" rx="16" fill="var(--surface)" stroke="var(--teal)" stroke-width="2.4"/>
+          <text x="1136" y="60" font-family="Space Grotesk, sans-serif" font-size="30" font-weight="700" fill="var(--teal)">4. Answer</text>
+          <circle cx="1142" cy="102" r="5" fill="var(--accent)"/>
+          <text x="1156" y="110" font-size="22.5" font-weight="700" fill="var(--ink)">Content</text>
+          <text x="1156" y="138" font-size="19.5" fill="var(--ink-2)">depicted figures</text>
+          <circle cx="1142" cy="172" r="5" fill="var(--ochre)"/>
+          <text x="1156" y="180" font-size="22.5" font-weight="700" fill="var(--ink)">Form</text>
+          <text x="1156" y="208" font-size="19.5" fill="var(--ink-2)">style, light, medium</text>
+          <circle cx="1142" cy="242" r="5" fill="var(--teal)"/>
+          <text x="1156" y="250" font-size="22.5" font-weight="700" fill="var(--ink)">Context</text>
+          <text x="1156" y="278" font-size="19.5" fill="var(--ink-2)">history, iconography</text>
+
+          <rect x="1112" y="396" width="258" height="170" rx="14" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/>
+          <text x="1130" y="432" font-size="19.5" font-weight="700" fill="var(--teal)">Inspectable evidence</text>
+          <rect x="1129" y="463" width="78" height="86" rx="7" fill="#FFFFFF" stroke="#126658" stroke-width="1.8"/>
+          <image href="static/img/figures/as_doc_balzo.jpg" x="1130" y="464" width="76" height="84" clip-path="url(#mo-ev)" preserveAspectRatio="xMidYMid slice"/>
+          <text x="1220" y="484" font-size="17.5" font-weight="600" fill="var(--ink)">Every claim</text>
+          <text x="1220" y="509" font-size="17.5" fill="var(--ink-2)">cites its exact</text>
+          <text x="1220" y="534" font-size="17.5" font-weight="700" fill="var(--accent)">WikiFragment.</text>
+          <path d="M1241 320 V390" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#mo-teal)"/>
+        </svg>
+      </div>
+      <p class="center muted">The full pipeline: image-only user input, open-set LICN attribute classifier, ColQwen2 late-interaction retriever over 8.17M WikiFragments, and the frozen MLLM agent that reasons iteratively and cites its evidence.</p>
     </div>
   </div>
 </section>
@@ -253,6 +871,7 @@
         <li><b>Compute &amp; funding:</b> Experiments ran on the LEONARDO supercomputer (EuroHPC / CINECA via ISCRA). Nicola Fanelli's Ph.D. is funded under Italian NRRP D.M. 118/23 (CUP H91I23000690007).</li>
       </ul>
       <div class="tech-links">
+        <a class="btn btn-primary" href="https://www.youtube.com/watch?v=-gdrA6vfF7M"><i class="fa-brands fa-youtube"></i>4-min Talk</a>
         <a class="btn btn-primary" href="static/files/ArtSeek_WACV2027_poster.pdf"><i class="fa-solid fa-chalkboard"></i>WACV Poster PDF</a>
         <a class="btn btn-primary" href="static/files/ArtSeek_WACV2027_slides.pdf"><i class="fa-solid fa-display"></i>WACV Slides PDF</a>
         <a class="btn btn-ghost" href="https://github.com/cilabuniba/artseek/tree/rebuttal/rebuttal_experiments"><i class="fa-solid fa-flask"></i>Eval Scripts</a>
@@ -371,12 +990,6 @@
       <div id="blindResult" class="blind-result"></div>
     </div>
   </div>
-</section>
-
-<section class="section" id="examples">
-  <h2>More examples</h2>
-  <figure><picture><source srcset="static/img/figures/qual3-dark.png" media="(prefers-color-scheme: dark)" data-theme-source><img src="static/img/figures/qual3-light.png" alt="ArtSeek compared with ChatGPT and Qwen2.5-VL on two paintings" loading="lazy"></picture></figure>
-  <p class="center muted">Left: ArtSeek identifies Saint Nicholas, which the backbone misses. Right: a failure case, where retrieval suggests a plausible but wrong battle.</p>
 </section>
 
 <section class="section narrow" id="bibtex">
